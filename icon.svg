@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1c2028"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </radialGradient>
+    <radialGradient id="ballGrad" cx="38%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#e8413a"/>
+      <stop offset="60%" stop-color="#c42e28"/>
+      <stop offset="100%" stop-color="#8a1a16"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#e8413a" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Subtle grid lines -->
+  <line x1="0" y1="170" x2="512" y2="170" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+  <line x1="0" y1="342" x2="512" y2="342" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+  <line x1="170" y1="0" x2="170" y2="512" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+  <line x1="342" y1="0" x2="342" y2="512" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+
+  <!-- Red glow behind ball -->
+  <ellipse cx="256" cy="248" rx="130" ry="100" fill="#e8413a" fill-opacity="0.12"/>
+
+  <!-- Rugby ball body -->
+  <g filter="url(#shadow)" transform="rotate(-35, 256, 248)">
+    <ellipse cx="256" cy="248" rx="118" ry="72" fill="url(#ballGrad)"/>
+
+    <!-- Ball highlight -->
+    <ellipse cx="228" cy="218" rx="44" ry="22" fill="#ffffff" fill-opacity="0.12" transform="rotate(-10, 228, 218)"/>
+
+    <!-- Stitching line - horizontal -->
+    <line x1="140" y1="248" x2="372" y2="248" stroke="#fff" stroke-opacity="0.5" stroke-width="2.5" stroke-dasharray="none"/>
+
+    <!-- Stitching cross lines -->
+    <line x1="220" y1="232" x2="220" y2="264" stroke="#fff" stroke-opacity="0.4" stroke-width="2"/>
+    <line x1="256" y1="228" x2="256" y2="268" stroke="#fff" stroke-opacity="0.4" stroke-width="2"/>
+    <line x1="292" y1="232" x2="292" y2="264" stroke="#fff" stroke-opacity="0.4" stroke-width="2"/>
+
+    <!-- Ball outline -->
+    <ellipse cx="256" cy="248" rx="118" ry="72" fill="none" stroke="#ff6b63" stroke-width="2" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- "SR" monogram — Suivi Rugby -->
+  <text x="256" y="390" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#e8eaf0" text-anchor="middle" letter-spacing="8" opacity="0.9">RUGBY</text>
+
+  <!-- Bottom accent line -->
+  <rect x="186" y="408" width="140" height="2" rx="1" fill="#e8413a" opacity="0.6"/>
+</svg>
